@@ -34,6 +34,7 @@ public class PARQUEADERO {
                     consultarEspacios();
                     break;
                 case 4:
+                    contarVehiculosPorTipo();
                     System.out.println("Saliendo del sistema...");
                     break;
                 default:
@@ -50,7 +51,7 @@ public class PARQUEADERO {
         }
     }
 
-    
+    // ESTUDIANTE 1: Registro y asignación
     public static void registrarYAsignar() {
         if (totalRegistrados >= 25) {
             System.out.println("¡El parqueadero está completamente lleno!");
@@ -121,5 +122,24 @@ public class PARQUEADERO {
         System.out.println("\n--- ESTADO DE ESPACIOS ---");
         System.out.println("Espacios Libres: " + libres);
         System.out.println("Espacios Ocupados: " + ocupados);
+    }
+
+    // INTEGRACIÓN FINAL: Conteo de vehículos por tipo al salir
+    public static void contarVehiculosPorTipo() {
+        int autos = 0;
+        int motos = 0;
+
+        for (int i = 0; i < totalRegistrados; i++) {
+            if (tipos[i].equals("A")) {
+                autos++;
+            } else if (tipos[i].equals("M")) {
+                motos++;
+            }
+        }
+
+        System.out.println("\n=== RESUMEN FINAL DE VEHÍCULOS INGRESADOS ===");
+        System.out.println("Total Automóviles (A): " + autos);
+        System.out.println("Total Motocicletas (M): " + motos);
+        System.out.println("Total Vehículos: " + totalRegistrados);
     }
 }
