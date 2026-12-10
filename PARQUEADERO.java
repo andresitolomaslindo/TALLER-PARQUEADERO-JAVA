@@ -50,7 +50,7 @@ public class PARQUEADERO {
         }
     }
 
-    // ESTUDIANTE 1: Registro y asignación
+    
     public static void registrarYAsignar() {
         if (totalRegistrados >= 25) {
             System.out.println("¡El parqueadero está completamente lleno!");
