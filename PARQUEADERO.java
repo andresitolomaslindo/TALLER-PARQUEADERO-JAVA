@@ -2,10 +2,7 @@ import java.util.Scanner;
 
 public class PARQUEADERO {
 
-    // Matriz 5x5 para el parqueadero ("L" = Libre, "A" = Automóvil, "M" = Motocicleta)
     static String[][] mapa = new String[5][5];
-    
-    // Vectores paralelos para almacenar placas y tipos (máximo 25 vehículos)
     static String[] placas = new String[25];
     static String[] tipos = new String[25];
     static int totalRegistrados = 0;
@@ -24,17 +21,17 @@ public class PARQUEADERO {
             System.out.println("4. Salir y ver resumen final");
             System.out.print("Seleccione una opción: ");
             opcion = sc.nextInt();
-            sc.nextLine(); // Limpiar buffer
+            sc.nextLine();
 
             switch (opcion) {
                 case 1:
                     registrarYAsignar();
                     break;
                 case 2:
-                    System.out.println("Función en desarrollo...");
+                    mostrarMapa();
                     break;
                 case 3:
-                    System.out.println("Función en desarrollo...");
+                    consultarEspacios();
                     break;
                 case 4:
                     System.out.println("Saliendo del sistema...");
@@ -53,7 +50,7 @@ public class PARQUEADERO {
         }
     }
 
-    // ESTUDIANTE 1: Registro de vehículos y asignación de espacios
+    
     public static void registrarYAsignar() {
         if (totalRegistrados >= 25) {
             System.out.println("¡El parqueadero está completamente lleno!");
@@ -91,5 +88,38 @@ public class PARQUEADERO {
         } else {
             System.out.println("Ese espacio ya está ocupado por un vehículo (" + mapa[fila][columna] + ").");
         }
+    }
+
+    // ESTUDIANTE 2: Mostrar mapa del parqueadero
+    public static void mostrarMapa() {
+        System.out.println("\n--- MAPA DEL PARQUEADERO (5x5) ---");
+        System.out.println("    0   1   2   3   4");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(i + " | ");
+            for (int j = 0; j < 5; j++) {
+                System.out.print(mapa[i][j] + "   ");
+            }
+            System.out.println();
+        }
+        System.out.println("Leyenda: L = Libre | A = Automóvil | M = Motocicleta");
+    }
+
+    // ESTUDIANTE 2: Consulta de espacios libres y ocupados
+    public static void consultarEspacios() {
+        int libres = 0;
+        int ocupados = 0;
+
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                if (mapa[i][j].equals("L")) {
+                    libres++;
+                } else {
+                    ocupados++;
+                }
+            }
+        }
+        System.out.println("\n--- ESTADO DE ESPACIOS ---");
+        System.out.println("Espacios Libres: " + libres);
+        System.out.println("Espacios Ocupados: " + ocupados);
     }
 }
